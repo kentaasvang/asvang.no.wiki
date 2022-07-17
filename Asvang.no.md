@@ -37,3 +37,51 @@ server {
       '--/html
          '--/index.html
 ```
+
+# Basic Firewall with ufw
+
+Log onto server terminal and follow steps
+
+1. Check available apps run
+```
+$ sudo ufw app list
+Available applications:
+  Nginx Full
+  Nginx HTTP
+  Nginx HTTPS
+  OpenSSH
+$
+```
+2. Allow apps we need (We need nginx and openSSH)
+```
+$ sudo ufw allow "Nginx Full"
+Rules updated
+Rules updated (v6)
+$ sudo ufw allow "OpenSSH"
+Rules updated
+Rules updated (v6)
+$
+```
+It's a good idea to restrict access in firewall as much as possible. We don't have LetsEncrypt configured yet so we need both HTTP and HTTPS atm. 
+
+3. Enable ufw
+```
+$ sudo ufw enable
+``` 
+4. Check access and status
+```
+$ sudo ufw status
+Status: active
+
+To                         Action      From
+--                         ------      ----
+Nginx HTTPS                ALLOW       Anywhere
+Nginx HTTP                 ALLOW       Anywhere
+Nginx Full                 ALLOW       Anywhere
+OpenSSH                    ALLOW       Anywhere
+Nginx HTTPS (v6)           ALLOW       Anywhere (v6)
+Nginx HTTP (v6)            ALLOW       Anywhere (v6)
+Nginx Full (v6)            ALLOW       Anywhere (v6)
+OpenSSH (v6)               ALLOW       Anywhere (v6)
+
+```
